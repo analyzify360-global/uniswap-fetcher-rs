@@ -512,6 +512,9 @@ async fn get_block_number_from_timestamp(
     let mut low = U64::zero();
     let mut high = latest_block_number;
     let mut mid = U64::from(estimated_block_number);
+    if mid > high {
+        mid = high;
+    }
 
     while low < high {
         let block: Block<H256> = provider.get_block(mid).await?.ok_or("Block not found")?;
